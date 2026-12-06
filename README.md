@@ -53,6 +53,6 @@ check({ bytes: 230000, width: 1200, height: 800, type: 'image/jpeg' });
 
 ## Fix every image on a WordPress site
 
-This tool fixes one image at a time. Our free WordPress plugin [MG Image Optimizer](https://www.mobilegeeks.pk/image-optimizer/) ([code](https://github.com/mobilegeekspk/mg-image-optimizer)) applies the same budget to every image and thumbnail.
+This tool fixes one image at a time. Our free WordPress plugin [Mobile Geeks Image Optimizer](https://www.mobilegeeks.pk/image-optimizer/) ([code](https://github.com/mobilegeekspk/mobile-geeks-image-optimizer)) applies the same budget to every image and thumbnail.
 
 Made by [Mobile Geeks](https://www.mobilegeeks.pk/), Lahore.

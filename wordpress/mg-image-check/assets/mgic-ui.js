@@ -7,7 +7,7 @@
 (function () {
 	'use strict';
 	var C = window.MGIC;
-	var FIX_BPP = 0.14; // aim under Lighthouse's 0.167 with some room, like MG Image Optimizer
+	var FIX_BPP = 0.14; // aim under Lighthouse's 0.167 with some room, like Mobile Geeks Image Optimizer
 	var MAX_FILES = 20;
 
 	function el(tag, attrs, kids) {
@@ -174,7 +174,7 @@
 		[shown, device, resp].forEach(function (c) { c.addEventListener('change', function () { items.forEach(render); }); });
 
 		if (pluginUrl) {
-			root.appendChild(el('p', { class: 'mgic-plug' }, ['Using WordPress? ', el('a', { href: pluginUrl, text: 'MG Image Optimizer' }), ' does this automatically for every image, for free.']));
+			root.appendChild(el('p', { class: 'mgic-plug' }, ['Using WordPress? ', el('a', { href: pluginUrl, text: 'Mobile Geeks Image Optimizer' }), ' does this automatically for every image, for free.']));
 		}
 	}
 

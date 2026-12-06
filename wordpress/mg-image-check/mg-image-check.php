@@ -3,7 +3,7 @@
  * Plugin Name:       MG Image Check
  * Plugin URI:        https://www.mobilegeeks.pk/lighthouse-image-check/
  * Description:       Free in-browser tool: checks images against PageSpeed's "Improve image delivery" rules and makes smaller WebP/AVIF copies that pass. Images never leave the visitor's device. Shortcode: [mg_image_check].
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            Mobile Geeks Pakistan
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MGIC_VERSION', '1.0.0' );
+define( 'MGIC_VERSION', '1.0.1' );
 define( 'MGIC_URL', plugin_dir_url( __FILE__ ) );
 
 final class MGIC_Plugin {
