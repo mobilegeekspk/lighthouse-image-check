@@ -1,0 +1,32 @@
+.mgic-root{--mgic-accent:#ea4f1b;--mgic-ok:#1a7f37;--mgic-bad:#b42318;font-size:16px;line-height:1.5;color:#222;margin:20px 0}
+.mgic-root *{box-sizing:border-box}
+.mgic-box{border:1px solid #e6e6e6;border-radius:12px;padding:16px;background:#fff}
+.mgic-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mgic-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:140px;border:2px dashed #f0c3ad;border-radius:10px;background:#fff8f5;cursor:pointer;text-align:center;padding:16px}
+.mgic-drop strong{font-size:18px;color:#111}
+.mgic-drop span{font-size:14px;color:#555}
+.mgic-drop.mgic-over,.mgic-drop:hover{border-color:var(--mgic-accent);background:#fff1ea}
+.mgic-file:focus-visible+.mgic-drop{outline:3px solid var(--mgic-accent);outline-offset:2px}
+.mgic-opts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 6px;font-size:14px}
+.mgic-opts label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mgic-num,.mgic-sel{font:inherit;padding:6px 8px;border:1px solid #ccc;border-radius:6px;min-height:36px}
+.mgic-num{width:110px}
+.mgic-note{font-size:13px;color:#666;margin:6px 0 0}
+.mgic-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.mgic-card{display:flex;gap:14px;align-items:flex-start;border:1px solid #e6e6e6;border-left-width:5px;border-radius:10px;padding:12px}
+.mgic-card.mgic-ok{border-left-color:var(--mgic-ok)}
+.mgic-card.mgic-bad{border-left-color:var(--mgic-bad)}
+.mgic-thumb{width:96px;height:auto;border-radius:6px;background:#f4f4f4;flex:0 0 96px;object-fit:contain}
+.mgic-body{min-width:0;flex:1}
+.mgic-body p,.mgic-body ul{margin:0 0 6px}
+.mgic-name{font-weight:600;word-break:break-all}
+.mgic-verdict{font-weight:700}
+.mgic-ok>.mgic-body .mgic-verdict,p.mgic-ok strong{color:var(--mgic-ok)}
+.mgic-bad>.mgic-body .mgic-verdict,p.mgic-bad strong{color:var(--mgic-bad)}
+.mgic-facts,.mgic-issues{padding-left:18px;font-size:14px}
+.mgic-issues{color:var(--mgic-bad)}
+.mgic-btn{font:inherit;font-weight:600;background:var(--mgic-accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer}
+.mgic-btn:disabled{opacity:.6;cursor:wait}
+.mgic-res{font-size:14px}
+.mgic-plug{font-size:14px;margin-top:12px}
+@media (max-width:560px){.mgic-card{flex-direction:column}.mgic-thumb{flex-basis:auto}}
