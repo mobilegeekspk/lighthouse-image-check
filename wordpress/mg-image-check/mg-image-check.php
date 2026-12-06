@@ -3,7 +3,7 @@
  * Plugin Name:       MG Image Check
  * Plugin URI:        https://www.mobilegeeks.pk/lighthouse-image-check/
  * Description:       Free in-browser tool: checks images against PageSpeed's "Improve image delivery" rules and makes smaller WebP/AVIF copies that pass. Images never leave the visitor's device. Shortcode: [mg_image_check].
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            Mobile Geeks Pakistan
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MGIC_VERSION', '1.0.1' );
+define( 'MGIC_VERSION', '1.0.2' );
 define( 'MGIC_URL', plugin_dir_url( __FILE__ ) );
 
 final class MGIC_Plugin {
@@ -41,6 +41,8 @@ final class MGIC_Plugin {
 		add_filter( 'rocket_rucss_external_exclusions', array( __CLASS__, 'rocket_css_exclusions' ) );
 		add_filter( 'rocket_rucss_safelist', array( __CLASS__, 'rocket_safelist' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( __CLASS__, 'rocket_js_exclusions' ) );
+		// WP Rocket keeps its minified copies after a plugin update, so visitors would get old scripts.
+		add_filter( 'rocket_exclude_js', array( __CLASS__, 'rocket_minify_exclusions' ) );
 	}
 
 	public static function register() {
@@ -66,6 +68,12 @@ final class MGIC_Plugin {
 			$tag = str_replace( '<script ', '<script nowprocket data-no-optimize="1" data-no-defer="1" ', $tag );
 		}
 		return $tag;
+	}
+
+	public static function rocket_minify_exclusions( $list ) {
+		$list   = (array) $list;
+		$list[] = wp_parse_url( MGIC_URL, PHP_URL_PATH ) . 'assets/(.*).js';
+		return $list;
 	}
 
 	public static function rocket_css_exclusions( $list ) {
